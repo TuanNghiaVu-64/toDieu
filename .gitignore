@@ -1,0 +1,8 @@
+# Local tools, scripts, and unused media
+.agents/
+__pycache__/
+*.py
+*.log
+redpet.mp4
+melody.txt
+rose.js

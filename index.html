@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>toDieu — Happy Birthday</title>
+  <meta name="description" content="A dark-space ASCII birthday letter for Dieu from Nghia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Dark-space ASCII starfield & drifting repelling petals -->
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <main class="viewport-stage">
+    <!-- Stage 1: Custom ASCII Letter (Front <-> Back via swipe or arrow keys) -->
+    <section id="envelope-stage" class="envelope-stage" aria-label="ASCII birthday letter for Dieu from Nghia">
+      <div class="envelope-perspective">
+        <div id="envelope-card" class="envelope-card" tabindex="0" role="region"
+          aria-label="ASCII letter. Swipe left or right, or press Left or Right Arrow to flip.">
+          <!-- FRONT: ASCII letter addressed to Dieu, from Nghia -->
+          <div class="envelope-face envelope-front" aria-hidden="false">
+            <span class="frame-header" aria-hidden="true">┌── toDieu ──┐</span>
+
+            <div class="front-top-row">
+              <pre class="ascii-corner-mark" aria-hidden="true">┌─ <span class="accent-gold">*</span> ·
+│</pre>
+              <pre class="ascii-stamp" aria-hidden="true">┌────────┐
+│  <span class="accent-pink">*</span>  <span class="accent-gold">+</span>  │
+│ <span class="stamp-txt">      </span> │
+└────────┘</pre>
+            </div>
+
+            <div class="letter-address">
+              <p class="letter-line letter-to">
+                <span class="line-label">to</span>
+                <span class="ascii-ink accent-pink">Dieu</span>
+              </p>
+              <div class="ascii-rule" aria-hidden="true">────── · ✦ · ──────</div>
+              <p class="letter-line letter-from">
+                <span class="line-label">from</span>
+                <span class="ascii-ink accent-gold">Nghia</span>
+              </p>
+            </div>
+
+            <div class="envelope-footer">
+              <span class="swipe-hint" aria-hidden="true">← swipe to flip →</span>
+              <span class="ascii-corner-bottom" aria-hidden="true">· <span class="accent-pink">*</span> ─┘</span>
+            </div>
+          </div>
+
+          <!-- BACK: Procedural ASCII envelope flap seams + ASCII wax seal ("open") -->
+          <div class="envelope-face envelope-back" aria-hidden="true">
+            <span class="frame-header" aria-hidden="true">┌── sealed ──┐</span>
+
+            <canvas id="envelope-back-canvas" class="envelope-back-canvas" aria-hidden="true"></canvas>
+
+            <button id="wax-open-btn" class="wax-seal-btn" type="button"
+              aria-label="Break ASCII wax seal and open letter">
+              <pre class="wax-ascii" aria-hidden="true">  .-~*^*~-.
+ /  .───.  \
+│  ( <span class="wax-open-word">open</span> ) │
+ \  '───'  /
+  '-~*v*~-'</pre>
+            </button>
+
+            <div class="envelope-footer envelope-back-footer">
+              <span class="swipe-hint" aria-hidden="true">tap seal to open</span>
+              <span class="ascii-corner-bottom" aria-hidden="true">· <span class="accent-gold">✦</span> ─┘</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Full-Screen Cutscene (bloom.mp4 plays once) -->
+    <section id="cutscene-stage" class="cutscene-stage" aria-label="Blooming flower cutscene" hidden>
+      <video id="bloom-video" src="bloom.mp4" playsinline preload="auto" aria-label="Blooming flower animation"></video>
+
+      <button id="skip-cutscene-btn" class="ascii-btn ascii-btn-sm skip-cutscene-btn" type="button">
+        [ skip → ]
+      </button>
+    </section>
+
+    <!-- Stage 3: Message Page shown after cutscene finishes -->
+    <section id="message-stage" class="message-stage" aria-label="Birthday message for Dieu" hidden>
+      <div class="todieu-frame">
+        <h1 class="frame-header">┌── toDieu ──┐</h1>
+
+        <div class="card-body">
+          <p class="card-kicker">✦ VỢ THÚI SNVV ✦</p>
+          <p class="card-greeting">Gửi <span class="accent-pink">Diệu</span>,</p>
+          <p class="card-message">
+            Hôm nay anh mới có cơ hội được tổ chức sinh nhật cho em nên mún gửi đến em đôi lời
+            Thực sự được gặp em, được ở bên yêu em, anh thấy mình là người may mắn nhất thế giới
+            Mong em tuổi mới mãi giữ được điệu cười khúc khích mà anh yêu, mong em mạnh mẽ tiếp tục đi tiếp
+            con đường phía trước và rất mong anh sẽ được ở bên em trong con đường dài đó, sẵn sàng ôm em vào lòng và yêu
+            em bất kể mọi chuyện có ra sao.
+          </p>
+          <p class="card-signoff">— yêu em, <span class="accent-gold">Chằm Thúi</span></p>
+        </div>
+
+        <div class="frame-actions">
+          <button id="replay-btn" class="ascii-btn" type="button">
+            [ replay ]
+          </button>
+          <button id="back-letter-btn" class="ascii-btn" type="button">
+            [ letter ]
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
